@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Nogueira Mídias · Carrossel 006 · Famoso ou ideia?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+/* Formato "notícia → lição" (modelo V4) com identidade Nogueira. 6 slides 1080x1350. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:6480px;height:1350px;background:#000;overflow:hidden}
+#stage{position:relative;width:6480px;height:1350px;font-family:Outfit,sans-serif}
+.slide{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+.lt{background:#F6F4F0;color:#121212}
+.dk{background:#0D0E0C;color:#F3EDE3}
+.bar{position:absolute;top:34px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center;font-size:23px;z-index:30}
+.bar b{font-weight:700}.bar .x,.bar .min{font-size:30px;font-weight:300}
+.cnt{position:absolute;top:92px;left:50%;transform:translateX(-50%);font:600 19px "JetBrains Mono";border:1.5px solid currentColor;border-radius:999px;padding:3px 14px;opacity:.55;z-index:30}
+.h{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.hl{background:var(--laranja);color:#0D0E0C;padding:0 12px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.p{font-size:31px;line-height:1.4;font-weight:400}
+.p b{font-weight:700}
+.btn{position:absolute;left:56px;right:56px;bottom:56px;height:84px;border-radius:999px;background:var(--laranja);color:#0D0E0C;display:flex;align-items:center;justify-content:center;gap:16px;font:700 29px Outfit;z-index:30}
+.btn i{font-style:normal;width:42px;height:42px;border-radius:50%;border:3px solid #0D0E0C;display:flex;align-items:center;justify-content:center;font-size:22px}
+.card{background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:26px 30px}
+.dk .card{background:#17181a;box-shadow:none;border:1.5px solid #2a2b2e}
+.cred{position:absolute;font:500 15px "JetBrains Mono";opacity:.6;z-index:30}
+.tag{display:inline-block;font:800 22px Outfit;background:#0D0E0C;color:var(--laranja);border-radius:10px;padding:4px 14px;margin-bottom:12px}
+.mark{font-family:"Permanent Marker",cursive;color:var(--laranja)}
+.vs{font:400 120px/1 Anton;color:var(--laranja)}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+</style></head>
+<body><div id="stage"></div>
+<script>
+const W=1080,S=document.getElementById('stage');
+const bar=(n)=>`<div class="bar"><span class="min">—</span><span>@nogueira_midias | <b>Nogueira Mídias</b></span><span class="x">✕</span></div>`+(n?`<div class="cnt">${n}</div>`:'');
+const btn=t=>`<div class="btn">${t}<i>→</i></div>`;
+function slide(i,cls,html){const d=document.createElement('section');d.className='slide '+cls;d.style.left=(i*W)+'px';d.innerHTML=html+'<div class="grain"></div>';S.appendChild(d)}
+
+/* 1 — CAPA */
+slide(0,'dk',`
+ <div style="position:absolute;left:0;top:0;width:540px;height:860px;overflow:hidden"><img src="raw/rafael.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.15) contrast(1.05)"></div>
+ <div style="position:absolute;left:540px;top:0;width:540px;height:860px;overflow:hidden"><img src="raw/juliette.png" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:grayscale(.15) contrast(1.05)"></div>
+ <div style="position:absolute;left:536px;top:0;width:8px;height:860px;background:var(--laranja)"></div>
+ <div style="position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(180deg,rgba(13,14,12,.85),rgba(13,14,12,0))"></div>
+ <div style="position:absolute;left:0;right:0;top:520px;height:360px;background:linear-gradient(180deg,rgba(13,14,12,0),#0D0E0C 90%)"></div>
+ ${bar()}
+ <div style="position:absolute;left:56px;top:150px;background:#0D0E0C;color:var(--laranja);font:800 22px Outfit;letter-spacing:.08em;padding:8px 16px;border-radius:8px;border:2px solid var(--laranja);z-index:5">BLACK FRIDAY 2026</div>
+ <div style="position:absolute;left:56px;top:690px;font:600 20px Outfit;color:#F3EDE3;z-index:5;background:rgba(13,14,12,.8);padding:6px 12px;border-radius:8px">Rafael Portugal · Cobasi</div>
+ <div style="position:absolute;right:56px;top:690px;font:600 20px Outfit;color:#F3EDE3;z-index:5;background:rgba(13,14,12,.8);padding:6px 12px;border-radius:8px">Juliette · Pague Menos</div>
+ <p class="h" style="position:absolute;left:56px;right:56px;top:810px;font-size:104px">Famoso <span class="hl">ou ideia?</span></p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:950px;font-size:40px;font-weight:700">A Black Friday deste ano respondeu.</p>
+ <p class="p" style="position:absolute;left:56px;right:80px;top:1030px;color:rgba(243,237,227,.75)">As marcas encheram a data de rostos conhecidos. Uma das maiores não usou nenhum.</p>
+ ${btn('Quem fez o quê')}
+ <div class="cred" style="left:56px;top:1172px;color:#fff">Fotos: Humor Multishow (CC BY 3.0) · Wikimedia</div>`);
+
+/* 2 — QUEM APOSTOU EM FAMOSO */
+slide(1,'lt',`${bar('02 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:72px">Quem apostou <span class="hl">em famoso</span></p>
+ <div style="position:absolute;left:56px;right:56px;top:330px;display:flex;flex-direction:column;gap:22px">
+  <div class="card" style="display:flex;gap:24px;align-items:center"><img src="raw/rafael.jpg" style="width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none"><div><span class="tag">COBASI</span><p class="p">O humorista <b>Rafael Portugal</b> estrelou a campanha, com ofertas de até 70%.</p></div></div>
+  <div class="card" style="display:flex;gap:24px;align-items:center"><img src="raw/juliette.png" style="width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 10%;flex:none"><div><span class="tag">PAGUE MENOS</span><p class="p"><b>Juliette e a mãe, Dona Fátima</b>, como protagonistas, com lives e 60 criadores.</p></div></div>
+  <div class="card" style="display:flex;gap:24px;align-items:center"><div style="width:120px;height:120px;border-radius:50%;background:#0D0E0C;color:var(--laranja);display:flex;align-items:center;justify-content:center;font:400 54px Anton;flex:none">RL</div><div><span class="tag">ELECTROLUX</span><p class="p"><b>Rita Lobo "sussurrando"</b> as ofertas, nos 100 anos da marca no Brasil.</p></div></div>
+ </div>
+ ${btn('E quem não usou ninguém')}
+ <div class="cred" style="left:56px;bottom:150px">Fontes: ABC da Comunicação · Nosso Meio · Marcas pelo Mundo</div>`);
+
+/* 3 — QUEM APOSTOU EM IDEIA */
+slide(2,'dk',`${bar('03 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:72px">Quem apostou <span class="hl">em ideia</span></p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:290px;color:rgba(243,237,227,.8)">O <b style="color:#F3EDE3">McDonald's</b> não chamou famoso. Transformou a Méqui Friday num <b style="color:#F3EDE3">videogame em pixel art</b> dentro do app.</p>
+ <div style="position:absolute;left:56px;right:56px;top:470px;height:520px;border-radius:24px;background:#141518;border:2px solid #2a2b2e;overflow:hidden">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(#1d1f23 2px,transparent 2px),linear-gradient(90deg,#1d1f23 2px,transparent 2px);background-size:40px 40px"></div>
+  ${[[0,'FASE 1'],[1,'FASE 2'],[2,'FASE 3']].map(([i,t])=>`<div style="position:absolute;left:${70+i*300}px;top:${330-i*90}px;width:230px;height:${150+i*90}px;background:${['#3a3c40','#5a3a1a','#F08A1C'][i]};border:6px solid #0D0E0C;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;top:-46px;text-align:center;font:600 22px 'JetBrains Mono';color:#F3EDE3">${t}</div><div style="position:absolute;left:0;right:0;top:${40+i*30}px;text-align:center;font:800 34px Outfit;color:${i===2?'#0D0E0C':'#F3EDE3'}">🔓 desconto</div></div>`).join('')}
+  <div style="position:absolute;left:96px;top:250px;width:44px;height:44px;background:#F3EDE3;border:5px solid #0D0E0C"></div>
+ </div>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:1020px;color:rgba(243,237,227,.85)">Cada fase vencida <b style="color:var(--laranja)">libera uma oferta</b>. O cliente não assiste: joga.</p>
+ ${btn('Então famoso não funciona?')}
+ <div class="cred" style="left:56px;top:1100px;color:#fff">Ilustração da mecânica · Fonte: Meio & Mensagem · Mundo do Marketing</div>`);
+
+/* 4 — O QUE SEPARA */
+slide(3,'lt',`${bar('04 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:72px">Funciona. Quando o famoso <span class="hl">vem com uma ideia.</span></p>
+ <div style="position:absolute;left:56px;right:56px;top:440px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="card" style="background:#ebe7e0;box-shadow:none"><p style="font:800 26px Outfit;color:#888;margin-bottom:12px">SÓ O ROSTO</p><p class="p" style="font-size:28px">Famoso segurando o produto e falando o preço.</p><p style="margin-top:18px;font:700 26px Outfit;color:#888">→ você lembra do famoso, esquece a marca.</p></div>
+  <div class="card" style="outline:4px solid var(--laranja)"><p style="font:800 26px Outfit;color:var(--laranja-p);margin-bottom:12px">ROSTO + IDEIA</p><p class="p" style="font-size:28px">A Rita Lobo <b>sussurrando</b> oferta. A Juliette <b>com a mãe</b>.</p><p style="margin-top:18px;font:700 26px Outfit;color:var(--laranja-p)">→ a cena gruda, e a marca vai junto.</p></div>
+ </div>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:880px">E sem famoso nenhum, o McDonald's fez o cliente <b>entrar no app e jogar com a marca</b> pra liberar cada oferta.</p>
+ ${btn('A lição pro seu negócio')}`);
+
+/* 5 — ANOTA AÍ */
+slide(4,'dk',`${bar('05 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:76px">Você não precisa de um famoso.</p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:360px;font-size:36px;color:rgba(243,237,227,.8)">Precisa de uma cena que só a sua marca faria. E de um visual que segure essa cena no feed.</p>
+ <p style="position:absolute;left:56px;top:620px;font:800 36px Outfit;color:#F3EDE3">Anota aí:</p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:680px;font-size:42px;font-weight:600;color:#F3EDE3">Famoso chama atenção. Quem faz lembrar é a</p>
+ <p class="mark" style="position:absolute;left:300px;top:830px;font-size:140px;transform:rotate(-5deg)">IDEIA</p>
+ <svg style="position:absolute;left:280px;top:1000px" width="520" height="40" viewBox="0 0 520 40"><path d="M5 25 Q130 5 260 22 T515 15" fill="none" stroke="#F08A1C" stroke-width="7" stroke-linecap="round"/></svg>`);
+
+/* 6 — CTA */
+slide(5,'lt',`${bar('06 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:78px">Sem famoso. <span class="hl">Com ideia.</span></p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:300px">É assim que eu crio as marcas e posts daqui:</p>
+ <div style="position:absolute;left:56px;right:56px;top:400px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+  ${['../carrossel-003/out/slide-01.png','../carrossel-004/posts/out/slide-03.png','../carrossel-002/out/slide-02.png','../carrossel-005/assets/grao.png'].map((s,i)=>`<div style="aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.2);transform:rotate(${[-3,2,-2,3][i]}deg)"><img src="${s}" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}
+ </div>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:740px">Cada marca com uma <b>cena própria</b>: o burger com a palavra passando, o dente de cristal, a pizza saindo do forno.</p>
+ <div style="position:absolute;left:56px;top:930px;display:flex;align-items:center;gap:20px">
+  <svg width="58" height="74" viewBox="0 0 92 120"><path d="M8 6h76v108L46 88 8 114z" fill="none" stroke="#0D0E0C" stroke-width="10" stroke-linejoin="round"/></svg>
+  <p style="font:400 120px/1 Anton;text-transform:uppercase;color:#0D0E0C">Salva</p>
+  <p class="p" style="font-size:28px;line-height:1.25;color:#444">e manda pra quem<br>acha que precisa de famoso.</p>
+ </div>
+ ${btn('Quer uma ideia pra sua marca? Me chama')}`);
+</script></body></html>
