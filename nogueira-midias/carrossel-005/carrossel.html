@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Nogueira Mídias · Carrossel 005 · A Coca-Cola desistiu da IA no Natal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+/* Formato "notícia → lição" (modelo V4), com a identidade Nogueira. 6 slides 1080x1350. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:6480px;height:1350px;background:#000;overflow:hidden}
+#stage{position:relative;width:6480px;height:1350px;font-family:Outfit,sans-serif}
+.slide{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}
+.lt{background:#F6F4F0;color:#121212}
+.dk{background:#0D0E0C;color:#F3EDE3}
+.bar{position:absolute;top:34px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center;font-size:23px;z-index:30}
+.bar b{font-weight:700}.bar .x,.bar .min{font-size:30px;font-weight:300}
+.cnt{position:absolute;top:92px;left:50%;transform:translateX(-50%);font:600 19px "JetBrains Mono";border:1.5px solid currentColor;border-radius:999px;padding:3px 14px;opacity:.55;z-index:30}
+.h{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.hl{background:var(--laranja);color:#0D0E0C;padding:0 12px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.p{font-size:31px;line-height:1.4;font-weight:400}
+.p b{font-weight:700}
+.btn{position:absolute;left:56px;right:56px;bottom:56px;height:84px;border-radius:999px;background:var(--laranja);color:#0D0E0C;display:flex;align-items:center;justify-content:center;gap:16px;font:700 29px Outfit;z-index:30}
+.btn i{font-style:normal;width:42px;height:42px;border-radius:50%;border:3px solid #0D0E0C;display:flex;align-items:center;justify-content:center;font-size:22px}
+.card{background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:28px 32px}
+.dk .card{background:#17181a;box-shadow:none;border:1.5px solid #2a2b2e}
+.cred{position:absolute;font:500 15px "JetBrains Mono";opacity:.6;z-index:30}
+.yr{display:inline-block;font:800 26px Outfit;background:#0D0E0C;color:var(--laranja);border-radius:10px;padding:4px 14px;margin-bottom:12px}
+.mark{font-family:"Permanent Marker",cursive;color:var(--laranja)}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+</style></head>
+<body><div id="stage"></div>
+<script>
+const W=1080,S=document.getElementById('stage');
+const bar=(n)=>`<div class="bar"><span class="min">—</span><span>@nogueira_midias | <b>Nogueira Mídias</b></span><span class="x">✕</span></div>`+(n?`<div class="cnt">${n}</div>`:'');
+const btn=t=>`<div class="btn">${t}<i>→</i></div>`;
+function slide(i,cls,html){const d=document.createElement('section');d.className='slide '+cls;d.style.left=(i*W)+'px';d.innerHTML=html+'<div class="grain"></div>';S.appendChild(d)}
+
+/* 1 — CAPA */
+slide(0,'dk',`
+ <img src="raw/caminhao.jpg" style="position:absolute;left:0;top:0;width:1080px;height:900px;object-fit:cover;object-position:50% 40%">
+ <div style="position:absolute;left:0;right:0;top:420px;height:500px;background:linear-gradient(180deg,rgba(13,14,12,0),#0D0E0C 88%)"></div>
+ ${bar()}
+ <div style="position:absolute;right:56px;top:150px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid var(--laranja);box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:5"><img src="assets/quincey.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+ <div style="position:absolute;right:56px;top:462px;width:300px;text-align:center;font:600 18px Outfit;color:#F3EDE3;z-index:5">James Quincey<br><span style="opacity:.65;font-weight:400">CEO da Coca-Cola</span></div>
+ <div class="mono" style="position:absolute;left:56px;top:160px;background:#D7261E;color:#fff;font:800 22px Outfit;letter-spacing:.08em;padding:8px 16px;border-radius:8px;z-index:5">NATAL 2026</div>
+ <p class="h" style="position:absolute;left:56px;right:56px;top:790px;font-size:96px">A Coca-Cola <span class="hl">desistiu da IA</span> no Natal.</p>
+ <p class="p" style="position:absolute;left:56px;right:80px;top:1080px;color:rgba(243,237,227,.8)">Depois de 2 anos de críticas, o comercial de 2026 voltou a ter <b style="color:#F3EDE3">gente de verdade</b>.</p>
+ ${btn('E isso diz muito sobre o seu post')}
+ <div class="cred" style="left:56px;top:870px;color:#fff">Foto: Jamain (CC BY-SA 4.0) · Casa Rosada (CC BY 2.5 AR)</div>`);
+
+/* 2 — O QUE ACONTECEU */
+slide(1,'lt',`${bar('02 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:72px">O que aconteceu</p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:270px">Desde 2024 a Coca-Cola apostou em <b>comerciais de Natal feitos com IA</b>.</p>
+ <div style="position:absolute;left:56px;right:56px;top:420px;display:flex;flex-direction:column;gap:22px">
+  <div class="card"><span class="yr">2024</span><p class="p">Refez o clássico do caminhão de Natal <b>com IA</b>. A internet reagiu mal.</p></div>
+  <div class="card"><span class="yr">2025</span><p class="p">Repetiu a dose. As críticas chamaram o comercial de <b>"sem alma"</b>.</p></div>
+  <div class="card" style="outline:4px solid var(--laranja)"><span class="yr">2026</span><p class="p">"Enjoy Joy": <span class="hl">atores reais, sem IA generativa</span>, segundo a própria empresa.</p></div>
+ </div>
+ ${btn('E o detalhe que entregou tudo')}
+ <div class="cred" style="left:56px;bottom:150px">Fonte: Fast Company · Inc. (nov/2026)</div>`);
+
+/* 3 — O DETALHE */
+slide(2,'dk',`${bar('03 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:68px">O caminhão do comercial com IA saiu com o <span class="hl">logo escrito errado.</span></p>
+ <div style="position:absolute;left:56px;right:56px;top:470px;height:560px;border-radius:24px;overflow:hidden;border:2px solid #2a2b2e"><img src="raw/ia_logo_errado.png" style="width:100%;height:100%;object-fit:cover"></div>
+ <svg style="position:absolute;left:330px;top:560px;z-index:6" width="480" height="300" viewBox="0 0 480 300"><ellipse cx="240" cy="150" rx="215" ry="120" fill="none" stroke="#F08A1C" stroke-width="9" stroke-dasharray="8 0" transform="rotate(-6 240 150)"/></svg>
+ <p class="mark" style="position:absolute;right:70px;top:1035px;font-size:44px;transform:rotate(-4deg);z-index:6">cadê o "Coca-Cola"?</p>
+ ${btn('Não foi só a Coca')}
+ <div class="cred" style="left:56px;top:1040px;color:#fff">Quadro do comercial de IA (domínio público, Wikimedia)</div>`);
+
+/* 4 — NÃO FOI SÓ ELA */
+slide(3,'lt',`${bar('04 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:80px">Não foi só ela.</p>
+ <div style="position:absolute;left:56px;right:56px;top:320px;display:flex;flex-direction:column;gap:22px">
+  <div class="card"><p class="p"><b>McDonald's:</b> tirou do ar um comercial de Natal feito com IA depois da reação negativa na internet.</p></div>
+  <div class="card"><p class="p"><b>Amazon:</b> o comercial de Natal deste ano virou alvo nas redes por cenas com <b>"cara de IA"</b>.</p></div>
+ </div>
+ <p class="h" style="position:absolute;left:56px;right:56px;top:820px;font-size:64px">O público <span class="hl">aprendeu a reconhecer</span> cara de IA.</p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:1010px;color:#555">E quando reconhece, a marca perde o que levou anos pra construir: <b style="color:#121212">confiança.</b></p>
+ ${btn('Então a IA é o problema?')}`);
+
+/* 5 — ANOTA AÍ */
+slide(4,'dk',`${bar('05 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:76px">O problema não é a IA. <span class="hl">É a cara de IA.</span></p>
+ <div style="position:absolute;left:56px;right:56px;top:420px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+  ${['Pele de plástico','Olhar vazio','Luz que não vem de lugar nenhum','Logo e texto tortos'].map((t,i)=>`<div class="card" style="display:flex;gap:16px;align-items:center"><span style="flex:none;width:50px;height:50px;border-radius:50%;background:var(--laranja);color:#0D0E0C;font:800 26px Outfit;display:flex;align-items:center;justify-content:center">${i+1}</span><span class="p" style="font-weight:600;font-size:28px;line-height:1.2">${t}</span></div>`).join('')}
+ </div>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:720px;color:rgba(243,237,227,.75)">Nem a Coca descartou a IA de vez. Ela só voltou a ter <b style="color:#F3EDE3">gente decidindo</b>.</p>
+ <p style="position:absolute;left:56px;top:860px;font:800 36px Outfit;color:#F3EDE3">Anota aí:</p>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:915px;font-size:38px;font-weight:600;color:#F3EDE3">IA é ferramenta. Quem decide o que fica bom é o olho de quem</p>
+ <p class="mark" style="position:absolute;left:300px;top:1050px;font-size:110px;transform:rotate(-5deg)">DIREÇÃO</p>
+ <svg style="position:absolute;left:290px;top:1180px" width="560" height="40" viewBox="0 0 560 40"><path d="M5 25 Q140 5 280 22 T555 15" fill="none" stroke="#F08A1C" stroke-width="7" stroke-linecap="round"/></svg>`);
+
+/* 6 — CTA */
+slide(5,'lt',`${bar('06 / 06')}
+ <p class="h" style="position:absolute;left:56px;right:56px;top:170px;font-size:80px">Eu uso IA todo dia.<br><span class="hl">Sem cara de IA.</span></p>
+ <div style="position:absolute;left:56px;right:56px;top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+  ${['../carrossel-003/out/slide-01.png','../carrossel-004/posts/out/slide-03.png','../carrossel-002/out/slide-02.png','../reel-001/raw/bone.png'].map((s,i)=>`<div style="aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.2);transform:rotate(${[-3,2,-2,3][i]}deg)"><img src="${s}" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}
+ </div>
+ <p class="p" style="position:absolute;left:56px;right:56px;top:760px">Marca, posts e vídeos que parecem feitos por um estúdio. Porque <b>são dirigidos</b> como se fossem.</p>
+ <div style="position:absolute;left:56px;top:930px;display:flex;align-items:center;gap:20px">
+  <svg width="58" height="74" viewBox="0 0 92 120"><path d="M8 6h76v108L46 88 8 114z" fill="none" stroke="#0D0E0C" stroke-width="10" stroke-linejoin="round"/></svg>
+  <p style="font:400 120px/1 Anton;text-transform:uppercase;color:#0D0E0C">Salva</p>
+  <p class="p" style="font-size:28px;line-height:1.25;color:#444">e manda pra quem<br>acha que IA resolve tudo.</p>
+ </div>
+ ${btn('Quer o seu assim? Me chama no direct')}`);
+</script></body></html>
